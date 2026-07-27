@@ -5,7 +5,10 @@ import mistune
 from ordered_set import OrderedSet
 
 from notifications_utils import MAGIC_SEQUENCE, magic_sequence_regex
-from notifications_utils.formatters import create_sanitised_html_for_url
+from notifications_utils.formatters import (
+    create_sanitised_html_for_url,
+    has_safe_url_scheme,
+)
 
 LINK_STYLE = "word-wrap: break-word; color: #1D70B8;"
 
@@ -185,6 +188,9 @@ class NotifyEmailMarkdownRenderer(NotifyLetterMarkdownPreviewRenderer):
         ).format(text)
 
     def link(self, link, title, content):
+        if not has_safe_url_scheme(link):
+            return content
+
         return ('<a style="{}"{}{}>{}</a>').format(
             LINK_STYLE,
             ' href="{}"'.format(link),

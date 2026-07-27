@@ -1,7 +1,7 @@
 import re
 import string
 import urllib
-from html import _replace_charref, escape
+from html import _replace_charref, escape, unescape
 
 import bleach
 import smartypants
@@ -56,6 +56,30 @@ url = re.compile(
 )
 
 more_than_two_newlines_in_a_row = re.compile(r"\n{3,}")
+
+SAFE_URL_SCHEMES = frozenset({"http", "https", "mailto"})
+
+url_scheme = re.compile(r"^([a-z][a-z0-9+.\-]*):", re.IGNORECASE)
+
+
+def has_safe_url_scheme(link):
+    """
+    Whether a link can be put in an href without risking script execution in the
+    recipient’s client. Only an allow list of schemes is accepted; a link with no
+    scheme is safe because it gets an http:// prefix before being rendered.
+
+    Whitespace, control characters and HTML entities are stripped before the check,
+    because clients ignore them when resolving the scheme (`java\\tscript:`,
+    `&#106;avascript:`).
+    """
+    normalised = "".join(
+        character
+        for character in unescape(link)
+        if character not in ALL_WHITESPACE and ord(character) > 0x20
+    )
+    scheme = url_scheme.match(normalised)
+
+    return not scheme or scheme.group(1).lower() in SAFE_URL_SCHEMES
 
 
 def unlink_govuk_escaped(message):
@@ -136,6 +160,9 @@ def create_sanitised_html_for_url(link, *, classes="", style=""):
     output: `<a style=... href="http://foo.com/%22bar%22?x=1#2">http://foo.com/"bar"?x=1#2</a>`
     """
     link_text = link
+
+    if not has_safe_url_scheme(link):
+        return escape(link_text)
 
     if not link.lower().startswith("http"):
         link = f"http://{link}"
