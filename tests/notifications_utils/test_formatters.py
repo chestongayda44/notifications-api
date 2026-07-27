@@ -8,11 +8,13 @@ from notifications_utils.formatters import (
     make_quotes_smart,
     normalise_whitespace,
     remove_smart_quotes_from_email_addresses,
+    remove_whitespace,
     remove_whitespace_before_punctuation,
     replace_hyphens_with_en_dashes,
     sms_encode,
     strip_all_whitespace,
     strip_and_remove_obscure_whitespace,
+    strip_html,
     strip_unsupported_characters,
     unlink_govuk_escaped,
 )
@@ -391,6 +393,139 @@ def test_strip_and_remove_obscure_whitespace_only_removes_normal_whitespace_from
         strip_and_remove_obscure_whitespace(sentence)
         == "words \n over multiple lines with \ttabs"
     )
+
+
+def test_strip_and_remove_obscure_whitespace_returns_empty_string_unchanged():
+    # The function returns early for empty strings to avoid repeated calls to
+    # str.replace; the contract is still an empty string, not None
+    assert strip_and_remove_obscure_whitespace("") == ""
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("  hello   world  ", "helloworld"),
+        ("hello\tworld", "helloworld"),
+        ("hello\nworld", "helloworld"),
+        ("hello\rworld", "helloworld"),
+        ("hello\x0bworld", "helloworld"),
+        ("hello\x0cworld", "helloworld"),
+        ("no-whitespace", "no-whitespace"),
+        ("", ""),
+        # Whitespace between words goes too, unlike strip_and_remove_obscure_whitespace
+        (" \n a b\tc ", "abc"),
+    ],
+)
+def test_remove_whitespace_removes_ordinary_whitespace_from_anywhere(value, expected):
+    assert remove_whitespace(value) == expected
+
+
+@pytest.mark.parametrize(
+    "obscure_character",
+    [
+        "\u180e",  # Mongolian vowel separator
+        "\u200b",  # zero width space
+        "\u200c",  # zero width non-joiner
+        "\u200d",  # zero width joiner
+        "\u2060",  # word joiner
+        "\ufeff",  # zero width non-breaking space
+        "\u00a0",  # non breaking space
+    ],
+)
+def test_remove_whitespace_removes_each_obscure_whitespace_character(
+    obscure_character,
+):
+    assert remove_whitespace(f"{obscure_character}0790{obscure_character}0900") == (
+        "07900900"
+    )
+
+
+def test_remove_whitespace_removes_more_than_strip_and_remove_obscure_whitespace():
+    value = " 07\u200b900 900\u00a0123 "
+    assert remove_whitespace(value) == "07900900123"
+    # …whereas strip_and_remove_obscure_whitespace keeps interior spaces, and
+    # keeps the non breaking space entirely
+    assert strip_and_remove_obscure_whitespace(value) == "07900 900123"
+
+
+def test_remove_whitespace_has_no_none_guard():
+    # Unlike strip_all_whitespace, which returns non-strings unchanged
+    with pytest.raises(AttributeError):
+        remove_whitespace(None)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        0,
+        123,
+        12.5,
+        [" bar "],
+        {" bar ": " baz "},
+    ],
+)
+def test_strip_all_whitespace_returns_non_strings_unchanged(value):
+    assert strip_all_whitespace(value) == value
+
+
+@pytest.mark.parametrize(
+    ("value", "extra_characters", "expected"),
+    [
+        (",bar,", ",", "bar"),
+        ("  ,bar,,  ", ",", "bar"),
+        ("\u200b,\u00a0bar,\t", ",", "bar"),
+        ("...bar,.", ".,", "bar"),
+        # only stripped from the ends, never from the middle
+        (",b,a,r,", ",", "b,a,r"),
+        # any character can be given, not just punctuation
+        ("bar", "b", "ar"),
+        # the default is to strip whitespace only
+        ("  ,bar,  ", "", ",bar,"),
+    ],
+)
+def test_strip_all_whitespace_strips_extra_characters(
+    value, extra_characters, expected
+):
+    assert strip_all_whitespace(value, extra_characters=extra_characters) == expected
+
+
+def test_strip_all_whitespace_does_not_strip_extra_characters_by_default():
+    assert strip_all_whitespace("  ,bar,  ") == ",bar,"
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("plain text", "plain text"),
+        ("<b>hello</b>", "hello"),
+        ("<a href='http://example.com'>link</a>", "link"),
+        # nested tags are removed, innermost text is kept
+        ("<p>a<b>b</b></p>", "ab"),
+        # unclosed and malformed tags
+        ("<b>unclosed", "unclosed"),
+        ("<<b>>bold<</b>>", "&lt;&gt;bold&lt;&gt;"),
+        # a tag with no text content leaves nothing behind
+        ("<img src=x onerror=alert(1)>", ""),
+        # bare angle brackets are escaped rather than treated as tags
+        ("a < b > c", "a &lt; b &gt; c"),
+        # entities are left alone, not decoded
+        ("&amp; &lt; &gt; &nbsp; &copy;", "&amp; &lt; &gt; &nbsp; &copy;"),
+        ("<b>&amp;</b>", "&amp;"),
+    ],
+)
+def test_strip_html(value, expected):
+    assert strip_html(value) == expected
+
+
+def test_strip_html_puts_block_level_elements_on_their_own_line():
+    assert strip_html("<p>one</p><p>two</p>") == "one\ntwo"
+
+
+def test_strip_html_removes_tags_but_keeps_their_contents():
+    # strip_html is the default sanitiser for personalisation, so this is not
+    # XSS protection – the script’s contents survive as plain text
+    assert strip_html("<script>alert(1)</script>") == "alert(1)"
 
 
 def test_remove_smart_quotes_from_email_addresses():
