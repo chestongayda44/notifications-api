@@ -1,0 +1,749 @@
+{
+  "_mistune_version": "3.3.3",
+  "cases": {
+    "angle_autolink": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com\">https://example.com</a></p>",
+      "email_plain_text": "\n\nhttps://example.com",
+      "email_preheader": "\n\nhttps://example.com",
+      "letter_preview": "<p><strong>example.com</strong></p>"
+    },
+    "angle_autolink_email": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">test@example.com</p>",
+      "email_plain_text": "\n\ntest@example.com",
+      "email_preheader": "\n\ntest@example.com",
+      "letter_preview": "<p><strong>test@example.com</strong></p>"
+    },
+    "angle_bracket_is_not_a_quote": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">&gt; not inset</p>",
+      "email_plain_text": "\n\n&gt; not inset",
+      "email_preheader": "\n\n&gt; not inset",
+      "letter_preview": "<p>&gt; not inset</p>"
+    },
+    "bare_url_http": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a></p>",
+      "email_plain_text": "\n\nhttp://example.com",
+      "email_preheader": "\n\nhttp://example.com",
+      "letter_preview": "<p><strong>example.com</strong></p>"
+    },
+    "bare_url_https": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://www.example.com/\">https://www.example.com/</a></p>",
+      "email_plain_text": "\n\nhttps://www.example.com/",
+      "email_preheader": "\n\nhttps://www.example.com/",
+      "letter_preview": "<p><strong>www.example.com/</strong></p>"
+    },
+    "bare_url_in_brackets": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">this link is in brackets (<a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a>)</p>",
+      "email_plain_text": "\n\nthis link is in brackets (http://example.com)",
+      "email_preheader": "\n\nthis link is in brackets (http://example.com)",
+      "letter_preview": "<p>this link is in brackets (<strong>example.com</strong>)</p>"
+    },
+    "bare_url_in_sentence": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">this is some text with a link <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a> in the middle</p>",
+      "email_plain_text": "\n\nthis is some text with a link http://example.com in the middle",
+      "email_preheader": "\n\nthis is some text with a link http://example.com in the middle",
+      "letter_preview": "<p>this is some text with a link <strong>example.com</strong> in the middle</p>"
+    },
+    "bare_url_then_paragraph": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com\">https://example.com</a></p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Next paragraph</p>",
+      "email_plain_text": "\n\nhttps://example.com\n\nNext paragraph",
+      "email_preheader": "\n\nhttps://example.com\n\nNext paragraph",
+      "letter_preview": "<p><strong>example.com</strong></p><p>Next paragraph</p>"
+    },
+    "bare_url_trailing_comma": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">go to <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a>, then stop</p>",
+      "email_plain_text": "\n\ngo to http://example.com, then stop",
+      "email_preheader": "\n\ngo to http://example.com, then stop",
+      "letter_preview": "<p>go to <strong>example.com</strong>, then stop</p>"
+    },
+    "bare_url_trailing_full_stop": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">go to <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a>.</p>",
+      "email_plain_text": "\n\ngo to http://example.com.",
+      "email_preheader": "\n\ngo to http://example.com.",
+      "letter_preview": "<p>go to <strong>example.com</strong>.</p>"
+    },
+    "bare_url_with_apostrophes": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com%22style=%27text-decoration:blink\">https://example.com\"style='text-decoration:blink</a>'</p>",
+      "email_plain_text": "\n\nhttps://example.com\"style='text-decoration:blink'",
+      "email_preheader": "\n\nhttps://example.com\"style='text-decoration:blink'",
+      "letter_preview": "<p><strong>example.com\"style='text-decoration:blink</strong>'</p>"
+    },
+    "bare_url_with_path_and_query": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com/blah.ext?q=a%20b%20c&order=desc#fragment\">http://example.com/blah.ext?q=a%20b%20c&order=desc#fragment</a></p>",
+      "email_plain_text": "\n\nhttp://example.com/blah.ext?q=a%20b%20c&order=desc#fragment",
+      "email_preheader": "\n\nhttp://example.com/blah.ext?q=a%20b%20c&order=desc#fragment",
+      "letter_preview": "<p><strong>example.com/blah.ext?q=a%20b%20c&order=desc#fragment</strong></p>"
+    },
+    "bare_url_with_placeholder": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com/?token=\">http://example.com/?token=</a><span class='placeholder'>((token))</span>&amp;key=1</p>",
+      "email_plain_text": "\n\nhttp://example.com/?token=<span class='placeholder'>((token))</span>&amp;key=1",
+      "email_preheader": "\n\nhttp://example.com/?token=<span class='placeholder'>((token))</span>&amp;key=1",
+      "letter_preview": "<p><strong>example.com/?token=</strong><span class='placeholder'>((token))</span>&amp;key=1</p>"
+    },
+    "bare_url_with_quotes": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com%22onclick=%22alert%28%27hi\">https://example.com\"onclick=\"alert('hi</a>')</p>",
+      "email_plain_text": "\n\nhttps://example.com\"onclick=\"alert('hi')",
+      "email_preheader": "\n\nhttps://example.com\"onclick=\"alert('hi')",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">https://example.com\u201donclick=\u201dalert(\u2018hi\u2019)\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com%22onclick=%22alert%28%27hi\">https://example.com\"onclick=\"alert('hi</a>\u2018)</p>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<p><strong>example.com\"onclick=\"alert('hi</strong>')</p>",
+      "plain_text_email_template": "https://example.com\u201donclick=\u201dalert(\u2018hi\u2019)\n"
+    },
+    "blank_lines_only": {
+      "email_html": "",
+      "email_plain_text": "",
+      "email_preheader": "",
+      "letter_preview": ""
+    },
+    "block_quote": {
+      "email_html": "<blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">inset text</p></blockquote>",
+      "email_plain_text": "\n\ninset text",
+      "email_preheader": "\n\ninset text",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">inset text\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">inset text</p></blockquote>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<p>inset text</p>",
+      "plain_text_email_template": "inset text\n"
+    },
+    "block_quote_multiline": {
+      "email_html": "<blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">line one<br />line two</p></blockquote>",
+      "email_plain_text": "\n\nline one\nline two",
+      "email_preheader": "\n\nline one\nline two",
+      "letter_preview": "<p>line one<br>line two</p>"
+    },
+    "block_quote_no_space": {
+      "email_html": "<blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">inset text</p></blockquote>",
+      "email_plain_text": "\n\ninset text",
+      "email_preheader": "\n\ninset text",
+      "letter_preview": "<p>inset text</p>"
+    },
+    "block_quote_then_paragraph": {
+      "email_html": "<blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">inset text</p></blockquote><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">normal text</p>",
+      "email_plain_text": "\n\ninset text\n\nnormal text",
+      "email_preheader": "\n\ninset text\n\nnormal text",
+      "letter_preview": "<p>inset text</p><p>normal text</p>"
+    },
+    "block_quote_two_blocks": {
+      "email_html": "<blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">one</p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">two</p></blockquote>",
+      "email_plain_text": "\n\none\n\ntwo",
+      "email_preheader": "\n\none\n\ntwo",
+      "letter_preview": "<p>one</p><p>two</p>"
+    },
+    "block_quote_with_list": {
+      "email_html": "<blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">one<br />two</p></blockquote><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">a</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">b</li></ul></td></tr></table>",
+      "email_plain_text": "\n\none\ntwo\n\n\u2022 a\n\u2022 b",
+      "email_preheader": "\n\none\ntwo\n\n\u2022 a\n\u2022 b",
+      "letter_preview": "<p>one<br>two</p><ul>\n<li>a</li>\n<li>b</li>\n</ul>\n"
+    },
+    "code_fence_containing_markdown": {
+      "email_html": "# not a heading\n^ not inset\n\u2022 not a list",
+      "email_plain_text": "# not a heading\n^ not inset\n\u2022 not a list",
+      "email_preheader": "# not a heading\n^ not inset\n\u2022 not a list",
+      "letter_preview": "# not a heading\n^ not inset\n\u2022 not a list"
+    },
+    "codespan": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">variable called `thing`</p>",
+      "email_plain_text": "\n\nvariable called `thing`",
+      "email_preheader": "\n\nvariable called `thing`",
+      "letter_preview": "<p>variable called `thing`</p>"
+    },
+    "codespan_multiple": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">`one` and `two`</p>",
+      "email_plain_text": "\n\n`one` and `two`",
+      "email_preheader": "\n\n`one` and `two`",
+      "letter_preview": "<p>`one` and `two`</p>"
+    },
+    "domain_without_scheme": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">example.com</p>",
+      "email_plain_text": "\n\nexample.com",
+      "email_preheader": "\n\nexample.com",
+      "letter_preview": "<p>example.com</p>"
+    },
+    "double_emphasis": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">something **important**</p>",
+      "email_plain_text": "\n\nsomething **important**",
+      "email_preheader": "\n\nsomething **important**",
+      "letter_preview": "<p>something **important**</p>"
+    },
+    "email_address": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">test@example.com</p>",
+      "email_plain_text": "\n\ntest@example.com",
+      "email_preheader": "\n\ntest@example.com",
+      "letter_preview": "<p>test@example.com</p>"
+    },
+    "emphasis_mid_word": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">before*after</p>",
+      "email_plain_text": "\n\nbefore*after",
+      "email_preheader": "\n\nbefore*after",
+      "letter_preview": "<p>before*after</p>"
+    },
+    "empty": {
+      "email_html": "",
+      "email_plain_text": "",
+      "email_preheader": "",
+      "letter_preview": ""
+    },
+    "escaped_angle_bracket": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">&gt; not inset</p>",
+      "email_plain_text": "\n\n&gt; not inset",
+      "email_preheader": "\n\n&gt; not inset",
+      "letter_preview": "<p>&gt; not inset</p>"
+    },
+    "escaped_asterisk": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">*not a list</p>",
+      "email_plain_text": "\n\n*not a list",
+      "email_preheader": "\n\n*not a list",
+      "letter_preview": "<p>*not a list</p>"
+    },
+    "fenced_code": {
+      "email_html": "print(\"hello\")",
+      "email_plain_text": "print(\"hello\")",
+      "email_preheader": "print(\"hello\")",
+      "letter_preview": "print(\"hello\")"
+    },
+    "fenced_code_with_language": {
+      "email_html": "print(\"hello\")",
+      "email_plain_text": "print(\"hello\")",
+      "email_preheader": "print(\"hello\")",
+      "letter_preview": "print(\"hello\")"
+    },
+    "ftp_url": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">ftp://example.com</p>",
+      "email_plain_text": "\n\nftp://example.com",
+      "email_preheader": "\n\nftp://example.com",
+      "letter_preview": "<p>ftp://example.com</p>"
+    },
+    "heading_1_with_space": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">heading</h2>",
+      "email_plain_text": "\n\n\nheading\n-----------------------------------------------------------------",
+      "email_preheader": "\n\nheading",
+      "letter_preview": "<h2>heading</h2>\n"
+    },
+    "heading_1_without_space": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">heading</h2>",
+      "email_plain_text": "\n\n\nheading\n-----------------------------------------------------------------",
+      "email_preheader": "\n\nheading",
+      "letter_preview": "<h2>heading</h2>\n"
+    },
+    "heading_2": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">inset text</p>",
+      "email_plain_text": "\n\ninset text",
+      "email_preheader": "\n\ninset text",
+      "letter_preview": "<p>inset text</p>"
+    },
+    "heading_3": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">smaller</p>",
+      "email_plain_text": "\n\nsmaller",
+      "email_preheader": "\n\nsmaller",
+      "letter_preview": "<p>smaller</p>"
+    },
+    "heading_6": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">smallest</p>",
+      "email_plain_text": "\n\nsmallest",
+      "email_preheader": "\n\nsmallest",
+      "letter_preview": "<p>smallest</p>"
+    },
+    "heading_empty": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">#</p>",
+      "email_plain_text": "\n\n#",
+      "email_preheader": "\n\n#",
+      "letter_preview": "<p>#</p>"
+    },
+    "heading_then_paragraph": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">heading</h2><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">body text</p>",
+      "email_plain_text": "\n\n\nheading\n-----------------------------------------------------------------\n\nbody text",
+      "email_preheader": "\n\nheading\n\nbody text",
+      "letter_preview": "<h2>heading</h2>\n<p>body text</p>"
+    },
+    "heading_with_link": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">see <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a></h2>",
+      "email_plain_text": "\n\n\nsee http://example.com\n-----------------------------------------------------------------",
+      "email_preheader": "\n\nsee http://example.com",
+      "letter_preview": "<h2>see <strong>example.com</strong></h2>\n"
+    },
+    "heading_with_only_spaces": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\"> </h2>",
+      "email_plain_text": "\n\n\n \n-----------------------------------------------------------------",
+      "email_preheader": "",
+      "letter_preview": "<h2> </h2>\n"
+    },
+    "heading_with_trailing_hashes": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">heading</h2>",
+      "email_plain_text": "\n\n\nheading\n-----------------------------------------------------------------",
+      "email_preheader": "\n\nheading",
+      "letter_preview": "<h2>heading</h2>\n"
+    },
+    "hrule_dashes": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">a</p><hr style=\"border: 0; height: 1px; background: #B1B4B6; Margin: 30px 0 30px 0;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">b</p>",
+      "email_plain_text": "\n\na\n\n=================================================================\n\nb",
+      "email_preheader": "\n\na\n\nb",
+      "letter_preview": "<p>a</p><div class=\"page-break\">&nbsp;</div><p>b</p>"
+    },
+    "hrule_stars": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">a</p><hr style=\"border: 0; height: 1px; background: #B1B4B6; Margin: 30px 0 30px 0;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">b</p>",
+      "email_plain_text": "\n\na\n\n=================================================================\n\nb",
+      "email_preheader": "\n\na\n\nb",
+      "letter_preview": "<p>a</p><div class=\"page-break\">&nbsp;</div><p>b</p>"
+    },
+    "hrule_underscores": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">a</p><hr style=\"border: 0; height: 1px; background: #B1B4B6; Margin: 30px 0 30px 0;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">b</p>",
+      "email_plain_text": "\n\na\n\n=================================================================\n\nb",
+      "email_preheader": "\n\na\n\nb",
+      "letter_preview": "<p>a</p><div class=\"page-break\">&nbsp;</div><p>b</p>"
+    },
+    "html_entities": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">5 &amp; 6 &lt; 7 &nbsp; 8</p>",
+      "email_plain_text": "\n\n5 &amp; 6 &lt; 7 &nbsp; 8",
+      "email_preheader": "\n\n5 &amp; 6 &lt; 7 &nbsp; 8",
+      "letter_preview": "<p>5 &amp; 6 &lt; 7 &nbsp; 8</p>"
+    },
+    "image": {
+      "email_html": "",
+      "email_plain_text": "",
+      "email_preheader": "",
+      "letter_preview": ""
+    },
+    "image_with_title": {
+      "email_html": "",
+      "email_plain_text": "",
+      "email_preheader": "",
+      "letter_preview": ""
+    },
+    "indented_code": {
+      "email_html": "print('hello')",
+      "email_plain_text": "print('hello')",
+      "email_preheader": "print('hello')",
+      "letter_preview": "print('hello')"
+    },
+    "inline_html_anchor": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a href=\"https://example.com\">Example</a></p>",
+      "email_plain_text": "\n\n<a href=\"https://example.com\">Example</a>",
+      "email_preheader": "\n\n<a href=\"https://example.com\">Example</a>",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">&lt;a href=\u201dhttps://example.com\u201d&gt;Example&lt;/a&gt;\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">&lt;a href=\u201d<a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com%22&gt;Example&lt;/a&gt;\">https://example.com\"&gt;Example&lt;/a&gt;</a></p>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<p><a href=\"https://example.com\">Example</a></p>",
+      "plain_text_email_template": "<a href=\"https://example.com\">Example</a>\n"
+    },
+    "inline_html_img": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><img src=\"http://example.com/x.png\"></p>",
+      "email_plain_text": "\n\n<img src=\"http://example.com/x.png\">",
+      "email_preheader": "\n\n<img src=\"http://example.com/x.png\">",
+      "letter_preview": "<p><img src=\"http://example.com/x.png\"></p>"
+    },
+    "inline_html_script": {
+      "email_html": "<script>alert('hi')</script>",
+      "email_plain_text": "<script>alert('hi')</script>",
+      "email_preheader": "<script>alert('hi')</script>",
+      "letter_preview": "<script>alert('hi')</script>"
+    },
+    "inline_html_span": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><span class='placeholder'>((thing))</span></p>",
+      "email_plain_text": "\n\n<span class='placeholder'>((thing))</span>",
+      "email_preheader": "\n\n<span class='placeholder'>((thing))</span>",
+      "letter_preview": "<p><span class='placeholder'>((thing))</span></p>"
+    },
+    "kitchen_sink": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">Heading</h2><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Some text with a link <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a> and a <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com\">markdown link</a>.</p><blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">inset text</p></blockquote><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Then an ordered list:</p><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">first</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">second</li></ol></td></tr></table><hr style=\"border: 0; height: 1px; background: #B1B4B6; Margin: 30px 0 30px 0;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Subheading</p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Final paragraph with ((personalisation)) and **not bold**.</p>",
+      "email_plain_text": "\n\n\nHeading\n-----------------------------------------------------------------\n\nSome text with a link http://example.com and a markdown link: https://example.com.\n\ninset text\n\n\u2022 one\n\u2022 two\n\nThen an ordered list:\n\n1. first\n2. second\n\n=================================================================\n\nSubheading\n\nFinal paragraph with ((personalisation)) and **not bold**.",
+      "email_preheader": "\n\nHeading\n\nSome text with a link http://example.com and a markdown link.\n\ninset text\n\n\u2022 one\n\u2022 two\n\nThen an ordered list:\n\n1. first\n2. second\n\nSubheading\n\nFinal paragraph with ((personalisation)) and **not bold**.",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">Heading Some text with a link http://example.com and a markdown link. inset text \u2022 one \u2022 two Then an ordered list: 1. first 2. second Subheading Final paragraph with <span class='placeholder'>((personalisation))</span> and **not bold**.\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">Heading</h2><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Some text with a link <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a> and a <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com\">markdown link</a>.</p><blockquote style=\"Margin: 0 0 20px 0; border-left: 10px solid #B1B4B6;padding: 15px 0 0.1px 15px; font-size: 19px; line-height: 25px;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">inset text</p></blockquote><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Then an ordered list:</p><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">first</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">second</li></ol></td></tr></table><hr style=\"border: 0; height: 1px; background: #B1B4B6; Margin: 30px 0 30px 0;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Subheading</p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Final paragraph with <span class='placeholder'>((personalisation))</span> and **not bold**.</p>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<h2>Heading</h2>\n<p>Some text with a link <strong>example.com</strong> and a markdown link: <strong>example.com</strong>.</p><p>inset text</p><ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<p>Then an ordered list:</p><ol>\n<li>first</li>\n<li>second</li>\n</ol>\n<div class=\"page-break\">&nbsp;</div><p>Subheading</p><p>Final paragraph with ((personalisation)) and **not bold**.</p>",
+      "plain_text_email_template": "Heading\n-----------------------------------------------------------------\n\nSome text with a link http://example.com and a markdown link: https://example.com.\n\ninset text\n\n\u2022 one\n\u2022 two\n\nThen an ordered list:\n\n1. first\n2. second\n\n=================================================================\n\nSubheading\n\nFinal paragraph with <span class='placeholder'>((personalisation))</span> and **not bold**.\n"
+    },
+    "leading_and_trailing_whitespace": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">   padded   </p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">   more   </p>",
+      "email_plain_text": "\n\n   padded   \n\n   more   ",
+      "email_preheader": "\n\n   padded   \n\n   more   ",
+      "letter_preview": "<p>   padded   </p><p>   more   </p>"
+    },
+    "link": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">Example</a></p>",
+      "email_plain_text": "\n\nExample: http://example.com",
+      "email_preheader": "\n\nExample",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">Example\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">Example</a></p>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<p>Example: <strong>example.com</strong></p>",
+      "plain_text_email_template": "Example: http://example.com\n"
+    },
+    "link_https": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com/path?a=b\">Example</a></p>",
+      "email_plain_text": "\n\nExample: https://example.com/path?a=b",
+      "email_preheader": "\n\nExample",
+      "letter_preview": "<p>Example: <strong>example.com/path?a=b</strong></p>"
+    },
+    "link_in_sentence": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">please visit <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"https://example.com\">our site</a> today</p>",
+      "email_plain_text": "\n\nplease visit our site: https://example.com today",
+      "email_preheader": "\n\nplease visit our site today",
+      "letter_preview": "<p>please visit our site: <strong>example.com</strong> today</p>"
+    },
+    "link_mailto": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"mailto:test@example.com\">Email us</a></p>",
+      "email_plain_text": "\n\nEmail us: mailto:test@example.com",
+      "email_preheader": "\n\nEmail us",
+      "letter_preview": "<p>Email us: <strong>mailto:test@example.com</strong></p>"
+    },
+    "link_relative": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"/relative/path\">Example</a></p>",
+      "email_plain_text": "\n\nExample: /relative/path",
+      "email_preheader": "\n\nExample",
+      "letter_preview": "<p>Example: <strong>/relative/path</strong></p>"
+    },
+    "link_tel": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"tel:+15555550100\">Call us</a></p>",
+      "email_plain_text": "\n\nCall us: tel:+15555550100",
+      "email_preheader": "\n\nCall us",
+      "letter_preview": "<p>Call us: <strong>tel:+15555550100</strong></p>"
+    },
+    "link_with_empty_text": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\"></a></p>",
+      "email_plain_text": "\n\n: http://example.com",
+      "email_preheader": "",
+      "letter_preview": "<p>: <strong>example.com</strong></p>"
+    },
+    "link_with_title": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\" title=\"An example URL\">Example</a></p>",
+      "email_plain_text": "\n\nExample (An example URL): http://example.com",
+      "email_preheader": "\n\nExample (An example URL)",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">Example (An example URL)\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\" title=\"An example URL\">Example</a></p>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<p>Example: <strong>example.com</strong></p>",
+      "plain_text_email_template": "Example (An example URL): http://example.com\n"
+    },
+    "list_item_multiline": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one<br />continued</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 one\ncontinued\n\u2022 two",
+      "email_preheader": "\n\n\u2022 one\ncontinued\n\u2022 two",
+      "letter_preview": "<ul>\n<li>one<br>continued</li>\n<li>two</li>\n</ul>\n"
+    },
+    "list_item_with_link": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">see <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">http://example.com</a></li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">and <a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">Example</a></li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 see http://example.com\n\u2022 and Example: http://example.com",
+      "email_preheader": "\n\n\u2022 see http://example.com\n\u2022 and Example",
+      "letter_preview": "<ul>\n<li>see <strong>example.com</strong></li>\n<li>and Example: <strong>example.com</strong></li>\n</ul>\n"
+    },
+    "list_then_paragraph": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">after the list</p>",
+      "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\nafter the list",
+      "email_preheader": "\n\n\u2022 one\n\u2022 two\n\nafter the list",
+      "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<p>after the list</p>"
+    },
+    "list_with_hrule_after": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table><hr style=\"border: 0; height: 1px; background: #B1B4B6; Margin: 30px 0 30px 0;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">after</p>",
+      "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\n=================================================================\n\nafter",
+      "email_preheader": "\n\n\u2022 one\n\u2022 two\n\nafter",
+      "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<div class=\"page-break\">&nbsp;</div><p>after</p>"
+    },
+    "literal_bullet_in_paragraph": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">the \u2022 character mid sentence</p>",
+      "email_plain_text": "\n\nthe \u2022 character mid sentence",
+      "email_preheader": "\n\nthe \u2022 character mid sentence",
+      "letter_preview": "<p>the \u2022 character mid sentence</p>"
+    },
+    "long_line_for_plain_text": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">This is a very long line of text which is longer than sixty five characters so that the plain text renderer column width is exercised.</p>",
+      "email_plain_text": "\n\nThis is a very long line of text which is longer than sixty five characters so that the plain text renderer column width is exercised.",
+      "email_preheader": "\n\nThis is a very long line of text which is longer than sixty five characters so that the plain text renderer column width is exercised.",
+      "letter_preview": "<p>This is a very long line of text which is longer than sixty five characters so that the plain text renderer column width is exercised.</p>"
+    },
+    "mailto": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">mailto:test@example.com</p>",
+      "email_plain_text": "\n\nmailto:test@example.com",
+      "email_preheader": "\n\nmailto:test@example.com",
+      "letter_preview": "<p>mailto:test@example.com</p>"
+    },
+    "many_newlines": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">before</p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">after</p>",
+      "email_plain_text": "\n\nbefore\n\nafter",
+      "email_preheader": "\n\nbefore\n\nafter",
+      "letter_preview": "<p>before</p><p>after</p>"
+    },
+    "nested_emphasis": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">foo ****** bar</p>",
+      "email_plain_text": "\n\nfoo ****** bar",
+      "email_preheader": "\n\nfoo ****** bar",
+      "letter_preview": "<p>foo ****** bar</p>"
+    },
+    "nested_list": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one a</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one b</li></ul></td></tr></table></li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 one\n\n\u2022 one a\n\u2022 one b\n\u2022 two",
+      "email_preheader": "\n\n\u2022 one\n\n\u2022 one a\n\u2022 one b\n\u2022 two",
+      "letter_preview": "<ul>\n<li>one<ul>\n<li>one a</li>\n<li>one b</li>\n</ul></li>\n<li>two</li>\n</ul>\n"
+    },
+    "ordered_list": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ol></td></tr></table>",
+      "email_plain_text": "\n\n1. one\n2. two\n3. three",
+      "email_preheader": "\n\n1. one\n2. two\n3. three",
+      "letter_preview": "<ol>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ol>\n"
+    },
+    "ordered_list_all_ones": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ol></td></tr></table>",
+      "email_plain_text": "\n\n1. one\n2. two\n3. three",
+      "email_preheader": "\n\n1. one\n2. two\n3. three",
+      "letter_preview": "<ol>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ol>\n"
+    },
+    "ordered_list_no_space": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ol></td></tr></table>",
+      "email_plain_text": "\n\n1. one\n2. two\n3. three",
+      "email_preheader": "\n\n1. one\n2. two\n3. three",
+      "letter_preview": "<ol>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ol>\n"
+    },
+    "ordered_list_parenthesis": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">1) one<br />2) two</p>",
+      "email_plain_text": "\n\n1) one\n2) two",
+      "email_preheader": "\n\n1) one\n2) two",
+      "letter_preview": "<p>1) one<br>2) two</p>"
+    },
+    "paragraph_then_list": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">before the list</p><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table>",
+      "email_plain_text": "\n\nbefore the list\n\n\u2022 one\n\u2022 two",
+      "email_preheader": "\n\nbefore the list\n\n\u2022 one\n\u2022 two",
+      "letter_preview": "<p>before the list</p><ul>\n<li>one</li>\n<li>two</li>\n</ul>\n"
+    },
+    "raw_ampersand_and_angle_brackets": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">a &amp; b &lt; c &gt; d</p>",
+      "email_plain_text": "\n\na &amp; b &lt; c &gt; d",
+      "email_preheader": "\n\na &amp; b &lt; c &gt; d",
+      "letter_preview": "<p>a &amp; b &lt; c &gt; d</p>"
+    },
+    "reference_link": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"><a style=\"word-wrap: break-word; color: #1D70B8;\" href=\"http://example.com\">Example</a></p>",
+      "email_plain_text": "\n\nExample: http://example.com",
+      "email_preheader": "\n\nExample",
+      "letter_preview": "<p>Example: <strong>example.com</strong></p>"
+    },
+    "setext_heading": {
+      "email_html": "<h2 style=\"Margin: 0 0 20px 0; padding: 0; font-size: 27px; line-height: 35px; font-weight: bold; color: #0B0C0C;\">heading</h2>",
+      "email_plain_text": "\n\n\nheading\n-----------------------------------------------------------------",
+      "email_preheader": "\n\nheading",
+      "letter_preview": "<h2>heading</h2>\n"
+    },
+    "single_emphasis": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">something *important*</p>",
+      "email_plain_text": "\n\nsomething *important*",
+      "email_preheader": "\n\nsomething *important*",
+      "letter_preview": "<p>something *important*</p>"
+    },
+    "single_emphasis_underscore": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">something _important_</p>",
+      "email_plain_text": "\n\nsomething _important_",
+      "email_preheader": "\n\nsomething _important_",
+      "letter_preview": "<p>something _important_</p>"
+    },
+    "single_paragraph": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">Hello world</p>",
+      "email_plain_text": "\n\nHello world",
+      "email_preheader": "\n\nHello world",
+      "letter_preview": "<p>Hello world</p>"
+    },
+    "single_plus_line": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">+ one</p>",
+      "email_plain_text": "\n\n+ one",
+      "email_preheader": "\n\n+ one",
+      "letter_preview": "<p>+ one</p>"
+    },
+    "strikethrough": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">~~Strike~~</p>",
+      "email_plain_text": "\n\n~~Strike~~",
+      "email_preheader": "\n\n~~Strike~~",
+      "letter_preview": "<p>~~Strike~~</p>"
+    },
+    "table": {
+      "email_html": "",
+      "email_plain_text": "",
+      "email_preheader": "",
+      "letter_preview": ""
+    },
+    "trailing_newline": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">content</p>",
+      "email_plain_text": "\n\ncontent",
+      "email_preheader": "\n\ncontent",
+      "letter_preview": "<p>content</p>"
+    },
+    "two_lines_one_paragraph": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">line one<br />line two</p>",
+      "email_plain_text": "\n\nline one\nline two",
+      "email_preheader": "\n\nline one\nline two",
+      "letter_preview": "<p>line one<br>line two</p>"
+    },
+    "two_paragraphs": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">line one<br />line two</p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">new paragraph</p>",
+      "email_plain_text": "\n\nline one\nline two\n\nnew paragraph",
+      "email_preheader": "\n\nline one\nline two\n\nnew paragraph",
+      "letter_preview": "<p>line one<br>line two</p><p>new paragraph</p>"
+    },
+    "underscore_mid_word": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">before_after</p>",
+      "email_plain_text": "\n\nbefore_after",
+      "email_preheader": "\n\nbefore_after",
+      "letter_preview": "<p>before_after</p>"
+    },
+    "unicode": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">caf\u00e9 \u2014 na\u00efve \u2013 \u201cquoted\u201d \u2018single\u2019</p>",
+      "email_plain_text": "\n\ncaf\u00e9 \u2014 na\u00efve \u2013 \u201cquoted\u201d \u2018single\u2019",
+      "email_preheader": "\n\ncaf\u00e9 \u2014 na\u00efve \u2013 \u201cquoted\u201d \u2018single\u2019",
+      "letter_preview": "<p>caf\u00e9 \u2014 na\u00efve \u2013 \u201cquoted\u201d \u2018single\u2019</p>"
+    },
+    "unordered_list_bullet": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "email_preheader": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ul>\n"
+    },
+    "unordered_list_dash": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "email_preheader": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ul>\n"
+    },
+    "unordered_list_plus_is_not_a_list": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">+ one</p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">+ two</p><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">+ three</p>",
+      "email_plain_text": "\n\n+ one\n\n+ two\n\n+ three",
+      "email_preheader": "\n\n+ one\n\n+ two\n\n+ three",
+      "letter_preview": "<p>+ one</p><p>+ two</p><p>+ three</p>"
+    },
+    "unordered_list_star": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "email_preheader": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">\u2022 one \u2022 two \u2022 three\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ul></td></tr></table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ul>\n",
+      "plain_text_email_template": "\u2022 one\n\u2022 two\n\u2022 three\n"
+    },
+    "unordered_list_star_no_space": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "email_preheader": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ul>\n"
+    },
+    "unordered_list_star_two_spaces": {
+      "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">three</li></ul></td></tr></table>",
+      "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "email_preheader": "\n\n\u2022 one\n\u2022 two\n\u2022 three",
+      "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ul>\n"
+    },
+    "www_without_scheme": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">www.example.com</p>",
+      "email_plain_text": "\n\nwww.example.com",
+      "email_preheader": "\n\nwww.example.com",
+      "letter_preview": "<p>www.example.com</p>"
+    }
+  },
+  "known_differences": {
+    "bullet_list_then_ordered_list": {
+      "0.8.4": {
+        "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"> two</p></li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"> first</p></li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">second</li></ul></td></tr></table>",
+        "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\u2022 first\n\u2022 second",
+        "email_preheader": "\n\n\u2022 one\n\u2022 two\n\u2022 first\n\u2022 second",
+        "letter_preview": "<ul>\n<li>one</li>\n<li><p> two</p></li>\n<li><p> first</p></li>\n<li>second</li>\n</ul>\n"
+      },
+      "3.3.3": {
+        "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">first</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">second</li></ol></td></tr></table>",
+        "email_plain_text": "\n\n\u2022 one\n\u2022 two\n\n1. first\n2. second",
+        "email_preheader": "\n\n\u2022 one\n\u2022 two\n\n1. first\n2. second",
+        "letter_preview": "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<ol>\n<li>first</li>\n<li>second</li>\n</ol>\n"
+      }
+    },
+    "ordered_list_then_bullet_list": {
+      "0.8.4": {
+        "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">first</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"> second</p></li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\"><p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\"> one</p></li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ol></td></tr></table>",
+        "email_plain_text": "\n\n1. first\n2. second\n3. one\n4. two",
+        "email_preheader": "\n\n1. first\n2. second\n3. one\n4. two",
+        "letter_preview": "<ol>\n<li>first</li>\n<li><p> second</p></li>\n<li><p> one</p></li>\n<li>two</li>\n</ol>\n"
+      },
+      "3.3.3": {
+        "email_html": "<table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ol style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: decimal;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">first</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">second</li></ol></td></tr></table><table role=\"presentation\" style=\"padding: 0 0 20px 0;\"><tr><td style=\"font-family: Helvetica, Arial, sans-serif;\"><ul style=\"Margin: 0 0 0 20px; padding: 0; list-style-type: disc;\"><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">one</li><li style=\"Margin: 5px 0 5px; padding: 0 0 0 5px; font-size: 19px;line-height: 25px; color: #0B0C0C;\">two</li></ul></td></tr></table>",
+        "email_plain_text": "\n\n1. first\n2. second\n\n\u2022 one\n\u2022 two",
+        "email_preheader": "\n\n1. first\n2. second\n\n\u2022 one\n\u2022 two",
+        "letter_preview": "<ol>\n<li>first</li>\n<li>second</li>\n</ol>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n"
+      }
+    }
+  },
+  "scheme_cases": {
+    "link_data_html": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==</strong></p>"
+    },
+    "link_feed_javascript": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: feed:javascript:alert(1)",
+      "email_preheader": "\n\nclick",
+      "html_email_template": "\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n  <meta content=\"telephone=no\" name=\"format-detection\" /> <!-- need to add formatting for real phone numbers -->\n  <meta name=\"viewport\" content=\"width=device-width\" />\n  <title>Subject line</title>\n\n  <style type=\"text/css\">\n    @media only screen and (min-device-width: 581px) {\n      .content {\n        width: 580px !important;\n      }\n    }\n    body { margin:0 !important; }\n    div[style*=\"margin: 16px 0\"] { margin:0 !important; }\n  </style>\n\n  <!--[if gte mso 9]>\n    <style type=\"text/css\">\n      li {\n        margin-left: 4px !important;\n      }\n      table {\n        mso-table-lspace: 0pt;\n        mso-table-rspace: 0pt;\n      }\n    </style>\n  <![endif]-->\n\n</head>\n\n<body style=\"font-family: Helvetica, Arial, sans-serif;font-size: 16px;margin: 0;color:#0b0c0c;\">\n\n<span style=\"display: none;font-size: 1px;color: #fff; max-height: 0;\">click\u2026</span>\n\n  <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;min-width: 100%;width: 100% !important;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n    <tr>\n      <td width=\"100%\" height=\"53\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"580\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 580px;\">\n            <tr>\n              <td>\n        <![endif]-->\n        <table role=\"presentation\" width=\"100%\" style=\"border-collapse: collapse;max-width: 580px;\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\">\n          <tr>\n            <td width=\"70\" valign=\"middle\">\n              <a href=\"https://beta.notify.gov\" title=\"Go to the beta.notify.gov homepage\" style=\"text-decoration: none;\">\n                <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td style=\"font-size: 28px; line-height: 1.315789474; Margin-top: 4px; padding-left: 10px;\">\n                      <span style=\"\n                        font-family: Public Sans Web,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;\n                        font-weight: 600;\n                        color:#0b0c0c;\n                        text-decoration: none;\n                        vertical-align:top;\n                        display: inline-block;\n                          \">Notify.gov</span>\n                    </td>\n                  </tr>\n                </table>\n              </a>\n            </td>\n          </tr>\n        </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n    </tr>\n  </table>\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td width=\"10\" height=\"10\" valign=\"middle\"></td>\n      <td>\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td height=\"10\">\n        <![endif]-->\n                <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;\">\n                  <tr>\n                    <td bgcolor=\"#1D70B8\" width=\"100%\" height=\"10\"></td>\n                  </tr>\n                </table>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\" height=\"10\"></td>\n    </tr>\n  </table>\n\n\n\n  <table\n      role=\"presentation\"\n      class=\"content\"\n      align=\"center\"\n      cellpadding=\"0\"\n      cellspacing=\"0\"\n      border=\"0\"\n      style=\"border-collapse: collapse;max-width: 580px; width: 100% !important;\"\n      width=\"100%\"\n  >\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n    <tr>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n      <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474; max-width: 560px;\">\n        <!--[if (gte mso 9)|(IE)]>\n          <table role=\"presentation\" width=\"560\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse: collapse;width: 560px;\">\n            <tr>\n              <td style=\"font-family: Helvetica, Arial, sans-serif; font-size: 19px; line-height: 1.315789474;\">\n        <![endif]-->\n            <p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>\n        <!--[if (gte mso 9)|(IE)]>\n              </td>\n            </tr>\n          </table>\n        <![endif]-->\n      </td>\n      <td width=\"10\" valign=\"middle\"><br /></td>\n    </tr>\n    <tr>\n      <td height=\"30\"><br /></td>\n    </tr>\n  </table>\n\n</body>\n</html>\n",
+      "letter_preview": "<p>click: <strong>feed:javascript:alert(1)</strong></p>",
+      "plain_text_email_template": "click: feed:javascript:alert(1)\n"
+    },
+    "link_file": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: file:///etc/passwd",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>file:///etc/passwd</strong></p>"
+    },
+    "link_jar": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: jar:http://example.com!/a.class",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>jar:example.com!/a.class</strong></p>"
+    },
+    "link_javascript": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: javascript:alert(1)",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>javascript:alert(1)</strong></p>"
+    },
+    "link_livescript": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: livescript:alert(1)",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>livescript:alert(1)</strong></p>"
+    },
+    "link_mk": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: mk:@MSITStore:file.chm::/a.htm",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>mk:@MSITStore:file.chm::/a.htm</strong></p>"
+    },
+    "link_mocha": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: mocha:alert(1)",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>mocha:alert(1)</strong></p>"
+    },
+    "link_ms_its": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: ms-its:file.chm::/a.htm",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>ms-its:file.chm::/a.htm</strong></p>"
+    },
+    "link_res": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: res://file.dll/page.htm",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>res://file.dll/page.htm</strong></p>"
+    },
+    "link_tab_javascript": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">[click](java\tscript:alert(1))</p>",
+      "email_plain_text": "\n\n[click](java\tscript:alert(1))",
+      "email_preheader": "\n\n[click](java\tscript:alert(1))",
+      "letter_preview": "<p>[click](java\tscript:alert(1))</p>"
+    },
+    "link_uppercase_javascript": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: JavaScript:alert(1)",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>JavaScript:alert(1)</strong></p>"
+    },
+    "link_vbscript": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: vbscript:msgbox(1)",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>vbscript:msgbox(1)</strong></p>"
+    },
+    "link_view_source": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: view-source:https://example.com",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>view-source:example.com</strong></p>"
+    },
+    "link_whitespace_javascript": {
+      "email_html": "<p style=\"Margin: 0 0 20px 0; font-size: 19px; line-height: 25px; color: #0B0C0C;\">click</p>",
+      "email_plain_text": "\n\nclick: javascript:alert(1)",
+      "email_preheader": "\n\nclick",
+      "letter_preview": "<p>click: <strong>javascript:alert(1)</strong></p>"
+    }
+  }
+}
