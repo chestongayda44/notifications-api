@@ -1,7 +1,7 @@
 import re
 import string
 import urllib
-from html import _replace_charref, escape
+from html import _replace_charref, escape, unescape
 
 import bleach
 import smartypants
@@ -56,6 +56,55 @@ url = re.compile(
 )
 
 more_than_two_newlines_in_a_row = re.compile(r"\n{3,}")
+
+#: URL schemes that Notify is willing to turn into a live link. Anything else
+#: (`javascript:`, `data:`, and legacy schemes such as `feed:` or
+#: `view-source:` that chain to script execution in some user agents) is
+#: rendered as plain text instead.
+ALLOWED_URL_SCHEMES = frozenset(("http", "https", "mailto", "tel"))
+
+url_scheme = re.compile(r"^([a-zA-Z][a-zA-Z0-9+\-]*):")
+
+ampersand_not_part_of_an_entity = re.compile(r"&(?!#?\w+;)")
+
+
+def escape_markdown_text(text):
+    """Escape `&`, `<` and `>` in rendered markdown, leaving existing HTML
+    entities and quote characters alone."""
+    text = ampersand_not_part_of_an_entity.sub("&amp;", text)
+    return text.replace("<", "&lt;").replace(">", "&gt;")
+
+
+def get_url_scheme(link):
+    """The scheme of a URL, lowercased, or None if it has no scheme.
+
+    Whitespace, control characters and percent/entity encoding are removed
+    first, because user agents ignore them when resolving a URL – which is how
+    `java\\tscript:` or `%6Aavascript:` end up executing.
+    """
+    candidate = link
+    for _ in range(3):
+        decoded = unescape(urllib.parse.unquote(candidate))
+        if decoded == candidate:
+            break
+        candidate = decoded
+
+    candidate = "".join(
+        character
+        for character in candidate
+        if not character.isspace() and ord(character) > 0x20
+    )
+
+    match = url_scheme.match(candidate)
+    if not match:
+        return None
+    return match.group(1).lower()
+
+
+def is_safe_url(link):
+    """Can this URL be rendered as a live link?"""
+    scheme = get_url_scheme(link)
+    return scheme is None or scheme in ALLOWED_URL_SCHEMES
 
 
 def unlink_govuk_escaped(message):
@@ -136,6 +185,9 @@ def create_sanitised_html_for_url(link, *, classes="", style=""):
     output: `<a style=... href="http://foo.com/%22bar%22?x=1#2">http://foo.com/"bar"?x=1#2</a>`
     """
     link_text = link
+
+    if not is_safe_url(link):
+        return escape(link_text, quote=False)
 
     if not link.lower().startswith("http"):
         link = f"http://{link}"
