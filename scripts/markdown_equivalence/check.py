@@ -8,7 +8,9 @@ migration. Any difference is a change in what recipients see.
     poetry run python scripts/markdown_equivalence/check.py           # compare
     poetry run python scripts/markdown_equivalence/check.py --write   # re-record
 
-Exits non-zero on any mismatch.
+Exits non-zero on any mismatch, except for the cases in ACCEPTED_DIFFERENCES:
+places where 3.x deliberately does not reproduce a 0.8.4 bug. Add to that list
+rather than re-recording golden.json, so the 0.8.4 behaviour stays reviewable.
 """
 
 import argparse
@@ -27,6 +29,35 @@ from notifications_utils.markdown import (  # noqa: E402
 from scripts.markdown_equivalence.corpus import CORPUS  # noqa: E402
 
 GOLDEN_PATH = os.path.join(os.path.dirname(__file__), "golden.json")
+
+# corpus case -> why 3.x output differs from what 0.8.4 produced
+ACCEPTED_DIFFERENCES = {
+    # These four still put the dangerous scheme in the href: the renderers
+    # bypass mistune's own safe_url, so the scheme allow list is what blocks
+    # them. All that changes here is that the destination is no longer cut
+    # short at the first `)`.
+    "link_javascript": "link destination is no longer truncated; scheme still "
+    "unfiltered by mistune, see the allow list",
+    "link_vbscript": "link destination is no longer truncated; scheme still "
+    "unfiltered by mistune, see the allow list",
+    "link_data": "link destination is no longer truncated, and the markup inside "
+    "it is percent-encoded",
+    "link_feed_chained": "link destination is no longer truncated; scheme still "
+    "unfiltered by mistune, see the allow list",
+    "link_entity_escaped_scheme": "entity in the href is now resolved, so "
+    "`JaVaScRiPt&#58;` is visibly a javascript: link",
+    "link_quote_in_url": "quote in the href is now encoded, so it cannot end the "
+    "attribute (CVE-2026-59929 class of bug)",
+    "link_with_parens": "balanced parens in a link destination are no longer cut "
+    "short at the first `)`",
+    "emphasis_double": "`**text**` on its own line is no longer parsed as two "
+    "nested bullet lists",
+    "mixed_document": "an ordered list after a bullet list is its own list, not "
+    "extra bullets",
+    "trailing_whitespace": "leading and trailing spaces in a paragraph are dropped",
+    "inline_html_img_onerror": "a lone `<img>` is block-level html, so it is no "
+    "longer wrapped in a paragraph",
+}
 
 RENDERERS = {
     "email": notify_email_markdown,
@@ -59,14 +90,20 @@ def compare():
 
     missing = sorted(set(golden) - set(rendered))
     added = sorted(set(rendered) - set(golden))
-    changed = sorted(
+    differing = sorted(
         key for key in set(golden) & set(rendered) if golden[key] != rendered[key]
     )
+    accepted = [key for key in differing if key.split("/")[1] in ACCEPTED_DIFFERENCES]
+    changed = [key for key in differing if key not in accepted]
 
     for key in missing:
         print(f"MISSING {key}")
     for key in added:
         print(f"NEW     {key} -> {rendered[key]!r}")
+    for key in accepted:
+        print(f"ACCEPTED {key}: {ACCEPTED_DIFFERENCES[key.split('/')[1]]}")
+        print(f"  0.8.4:   {golden[key]!r}")
+        print(f"  current: {rendered[key]!r}")
     for key in changed:
         print(f"CHANGED {key}")
         print(f"  0.8.4:   {golden[key]!r}")
@@ -74,8 +111,9 @@ def compare():
 
     total = len(golden)
     print(
-        f"\n{total - len(changed) - len(missing)}/{total} identical, "
-        f"{len(changed)} changed, {len(missing)} missing, {len(added)} new"
+        f"\n{total - len(differing) - len(missing)}/{total} identical, "
+        f"{len(accepted)} accepted, {len(changed)} changed, "
+        f"{len(missing)} missing, {len(added)} new"
     )
 
     return not (missing or changed)
